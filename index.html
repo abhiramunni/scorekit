@@ -458,3 +458,57 @@ footer.site p{margin-top:6px;max-width:760px}
 
     <section class="block" id="guides">
       <p class="eyebrow">Plain-words guides</p>
+      <h2>The questions everyone asks</h2>
+      <p class="helper">Tap a question to open the short answer. No jargon, no sales pitch.</p>
+      <div class="card" style="margin-top:18px" id="guideList"></div>
+    </section>
+
+    <section class="block" id="settings">
+      <p class="eyebrow">Your details</p>
+      <h2>Make it yours</h2>
+      <p class="helper">Everything below is stored only in this browser, on this device. There is no account and nothing is uploaded.</p>
+      <div class="card" style="margin-top:18px">
+        <div class="grid2">
+          <div>
+            <label for="setScore" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">My credit score (300–900)</label>
+            <input id="setScore" type="number" min="300" max="900" value="715" style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+          </div>
+          <div>
+            <label for="setTarget" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">My target score</label>
+            <input id="setTarget" type="number" min="300" max="900" value="750" style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+          <div>
+            <label for="setUtil" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">My card use right now (%)</label>
+            <input id="setUtil" type="number" min="0" max="100" value="42" style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+          </div>
+          <div>
+            <label for="setChecked" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Last checked on</label>
+            <input id="setChecked" type="date" value="2026-11-24" style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+          </div>
+        </div>
+        <div class="settings-row">
+          <button class="btn ink" type="button" id="btnSave">Save my details</button>
+          <button class="btn line" type="button" id="btnCopy">Copy my summary</button>
+          <button class="btn line" type="button" id="btnRemoveSamples2">Remove samples</button>
+          <button class="btn line" type="button" id="btnErase">Erase everything</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><b style="color:var(--ink)">ScoreKit</b> · Built for learning. Scores, bands and rates here are educational estimates based on commonly published ranges — they are not your bureau score and not a loan offer. Check your real score free from a bureau once a year.</p>
+    <p>Sources checked 2 Dec 2026: RBI's one-free-report-a-year rule and the 300–900 CIBIL range with 750+ seen as excellent. Factor weights are widely used rough shares; bureaus don't publish exact ones.</p>
+    <p>Single file, no signup, no tracking. Your details live only in this browser's local storage.</p>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coach-card">
+    <p class="eyebrow">First visit · 3 quick stops</p>
+    <h3 id="coachTitle">Your score, in one dial</h3>
+    <p id="coachText">The dial at the top is your score card. It starts with a sample profile (715, Good) — tap "Enter my score" to put in your real number.</p>
