@@ -359,3 +359,54 @@ footer.site p{margin-top:6px;max-width:760px}
             <label for="simUtil">Credit-card use (of your total limit) <b id="simUtilVal">42%</b></label>
             <input type="range" id="simUtil" min="0" max="100" step="5" value="42">
             <label for="simOld">Oldest credit account <b id="simOldVal">3 yrs</b></label>
+            <input type="range" id="simOld" min="0" max="10" step="1" value="3">
+            <label for="simEnq">New credit applications, last 6 months <b id="simEnqVal">2</b></label>
+            <input type="range" id="simEnq" min="0" max="4" step="1" value="2">
+            <label for="simMix">Do you have both a card and a loan / EMI?</label>
+            <select id="simMix"><option value="yes" selected>Yes — card + loan/EMI</option><option value="no">No — only a card, or only a loan</option></select>
+            <div class="switch-row"><span>Pay every bill on time from now on</span><label class="switch"><input type="checkbox" id="simOnTime"><i></i></label></div>
+          </div>
+          <div class="sim-out">
+            <div class="eyebrow" style="color:#f2c14e">Estimated score</div>
+            <div class="big" id="simScore">715</div>
+            <div id="simBand"><span class="pill good">Good · 650–749</span></div>
+            <div class="delta" id="simDelta">Same as your saved score</div>
+            <p id="simVerdict">Your sample profile, as it stands today.</p>
+            <div class="sim-rows" id="simRows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="plan">
+      <p class="eyebrow">Your 12-month plan</p>
+      <h2>715 → 750 in about 5 months</h2>
+      <p class="helper">If every bill is paid on time and card use stays under 30% from now, scores typically climb fastest in the first months — then slow down as you near the top. This strip assumes that steady behaviour, starting from your saved score.</p>
+      <div class="card" style="margin-top:18px">
+        <div class="ring-wrap" style="margin-bottom:14px">
+          <div><div class="ring-num" id="planMonths">5 months</div><div class="helper">to reach your 750 target</div></div>
+          <span class="tag" style="margin-left:auto" id="planEnd">Dec 2027 · 781</span>
+        </div>
+        <div class="plan-strip" id="planStrip"></div>
+        <p class="helper" style="margin-top:8px">Rough projection, not a promise — a single missed payment can set it back by months. Green months are at or above your 750 target.</p>
+      </div>
+    </section>
+
+    <section class="block" id="checklist">
+      <p class="eyebrow">Build it</p>
+      <h2>Ten moves that lift a score</h2>
+      <p class="helper">Tick them off as you do them. The ring fills as you go — most people only need the first three to see real movement.</p>
+      <div class="card" style="margin-top:18px">
+        <div class="ring-wrap" style="margin-bottom:6px">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#efe6d3" stroke-width="7"/><circle id="checkRing" cx="32" cy="32" r="26" fill="none" stroke="#b07d3c" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/></svg>
+          <div><div class="ring-num"><span id="checkCount">0</span> / 10 done</div><div class="helper" id="checkNote">Start with paying on time — it counts most.</div></div>
+        </div>
+        <div id="checkList"></div>
+      </div>
+    </section>
+
+    <section class="block" id="quiz">
+      <p class="eyebrow">Myth quiz</p>
+      <h2>True or false? Eight score myths</h2>
+      <p class="helper">Tap True or False on each one. Your best score is saved on this device.</p>
+      <div class="card" style="margin-top:18px">
