@@ -512,3 +512,48 @@ footer.site p{margin-top:6px;max-width:760px}
     <p class="eyebrow">First visit · 3 quick stops</p>
     <h3 id="coachTitle">Your score, in one dial</h3>
     <p id="coachText">The dial at the top is your score card. It starts with a sample profile (715, Good) — tap "Enter my score" to put in your real number.</p>
+    <div class="coach-dots"><i class="on"></i><i></i><i></i></div>
+    <div class="coach-btns">
+      <button class="btn line sm" type="button" id="coachSkip">Skip tour</button>
+      <button class="btn ink sm" type="button" id="coachNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var LS='scorekit-v1';
+var DEFAULTS={score:715,target:750,util:42,checked:'2026-11-24',seen:false,coached:false,samples:true,checks:{},quiz:{},best:null,sim:{missed:1,util:42,old:3,enq:2,mix:'yes',onTime:false}};
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function load(){try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);var d=clone(DEFAULTS);for(var k in p){if(k==='checks'||k==='sim'){d[k]=Object.assign({},d[k],p[k]||{});}else{d[k]=p[k];}}return d;}}catch(e){}return clone(DEFAULTS);}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+var S=load();
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2600);}
+function fmt(n){return (n>=0?'+':'')+n;}
+
+/* ---------- data ---------- */
+var BANDS=[
+ {name:'Poor',lo:300,hi:549,cls:'poor',color:'#a63d22',text:'Loan and card applications are likely to face rejection.',rate:'Likely refused'},
+ {name:'Fair',lo:550,hi:649,cls:'fair',color:'#c05b2e',text:'Some lenders may approve, often with higher rates and stricter terms.',rate:'16–24%*'},
+ {name:'Good',lo:650,hi:749,cls:'good',color:'#d99a3d',text:'A reasonably healthy history. Most lenders will say yes.',rate:'12–16%*'},
+ {name:'Excellent',lo:750,hi:900,cls:'excellent',color:'#7a6a1f',text:'Strong history. The best rates and the smoothest approvals.',rate:'10.5–13%*'}
+];
+function bandFor(s){if(s>=750)return BANDS[3];if(s>=650)return BANDS[2];if(s>=550)return BANDS[1];return BANDS[0];}
+var FACTORS=[
+ {name:'Payment history',w:35,text:'Paying every EMI and card bill on time. One missed payment can stay visible on your report for years.'},
+ {name:'Card use (utilisation)',w:30,text:'How much of your total card limit you use. Under 30% is the usual rule of thumb — lower is better.'},
+ {name:'Length of history',w:15,text:'How old your oldest account is. Older reads steadier — which is why closing your first card can hurt.'},
+ {name:'Credit mix',w:10,text:'A healthy mix — say, a card plus a loan or EMI — reads better than one type of credit alone.'},
+ {name:'New credit',w:10,text:'How often you apply. Every lender check leaves a small mark, so several at once looks rushed.'}
+];
+var CHECKS=[
+ {id:'c1',t:'Pay every bill on time, every month',imp:'high',d:'One missed EMI can cost 40+ points and linger for years.'},
+ {id:'c2',t:'Keep card use under 30% of your limit',imp:'high',d:'If your limit is ₹1 lakh, try to stay under ₹30,000 when the statement is made.'},
+ {id:'c3',t:'Pay more than the minimum due',imp:'high',d:'Minimum due keeps the balance — and the utilisation — high.'},
+ {id:'c4',t:'Set autopay or a reminder for every due date',imp:'med',d:'The cheapest insurance for your score.'},
+ {id:'c5',t:'Don\u2019t apply for many cards or loans at once',imp:'med',d:'Each lender check leaves a small mark.'},
