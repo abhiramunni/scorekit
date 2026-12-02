@@ -786,3 +786,68 @@ function simChanged(){
 }
 ['simMissed','simUtil','simOld','simEnq'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',simChanged);});
 if($('simMix'))$('simMix').addEventListener('change',simChanged);
+if($('simOnTime'))$('simOnTime').addEventListener('change',simChanged);
+
+/* ---------- intro + dust ---------- */
+function dust(){
+  var cv=$('dust');if(!cv)return;
+  var ctx=null;try{ctx=cv.getContext('2d');}catch(e){}
+  if(!ctx)return;
+  function size(){cv.width=cv.offsetWidth||window.innerWidth;cv.height=cv.offsetHeight||window.innerHeight;}
+  size();
+  var ps=[];for(var i=0;i<42;i++){ps.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+0.6,s:Math.random()*0.35+0.12,a:Math.random()*0.5+0.15});}
+  var run=true;
+  (function tick(){
+    if(!run)return;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.s;p.x+=Math.sin(p.y*0.01)*0.2;if(p.y<-4){p.y=cv.height+4;p.x=Math.random()*cv.width;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(217,154,61,'+p.a+')';ctx.fill();}
+    requestAnimationFrame(tick);
+  })();
+  window.addEventListener('resize',size);
+  return function(){run=false;};
+}
+var stopDust=dust();
+function hideIntro(){
+  var intro=$('intro');if(!intro||intro.classList.contains('hide'))return;
+  intro.classList.add('hide');
+  if(stopDust)stopDust();
+  S.seen=true;save();
+  if(!S.coached){showCoach();}
+}
+var introDur=S.seen?1200:4000;
+var introT0=Date.now();
+var introTimer=setInterval(function(){
+  var p=Math.min(1,(Date.now()-introT0)/introDur);
+  var f=$('introFill');if(f)f.style.width=(p*100)+'%';
+  if(p>=1){clearInterval(introTimer);hideIntro();}
+},100);
+bind('introSkip',function(){clearInterval(introTimer);hideIntro();});
+
+/* ---------- coach ---------- */
+var COACH=[
+ {t:'Your score, in one dial',x:'The dial at the top is your score card. It starts with a sample profile (715, Good) — tap "Enter my score" to put in your real number.'},
+ {t:'Play with the simulator',x:'Drag the sliders to see what one habit change does to the number. The model is rough on purpose — it teaches direction, not your real score.'},
+ {t:'Check it free, once a year',x:'RBI rules give you one free full report per bureau every year. The Free check section has all four bureaus and the exact steps.'}
+];
+var coachStep=0;
+function showCoach(){
+  coachStep=0;paintCoach();
+  $('coach').classList.add('show');
+}
+function paintCoach(){
+  $('coachTitle').textContent=COACH[coachStep].t;
+  $('coachText').textContent=COACH[coachStep].x;
+  var dots=document.querySelectorAll('.coach-dots i');
+  for(var i=0;i<dots.length;i++){dots[i].className=i===coachStep?'on':'';}
+  $('coachNext').textContent=coachStep===COACH.length-1?'Done':'Next';
+}
+function closeCoach(){ $('coach').classList.remove('show'); S.coached=true; save(); }
+bind('coachNext',function(){if(coachStep<COACH.length-1){coachStep++;paintCoach();}else{closeCoach();}});
+bind('coachSkip',closeCoach);
+
+renderAll();
+})();
+</script>
+</body>
+</html>
