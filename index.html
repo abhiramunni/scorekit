@@ -262,3 +262,49 @@ footer.site p{margin-top:6px;max-width:760px}
 <div id="intro" role="dialog" aria-label="Welcome">
   <canvas id="dust"></canvas>
   <div class="intro-in">
+    <div class="intro-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M12 44 A 22 22 0 0 1 52 44" stroke="#faf6ef" stroke-width="5" stroke-linecap="round"/><path d="M12 44 A 22 22 0 0 1 32 22" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="#faf6ef"/><line x1="32" y1="44" x2="46" y2="30" stroke="#faf6ef" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <h1>ScoreKit</h1>
+    <p>Your credit score, in plain words.</p>
+    <div class="intro-bar"><i id="introFill"></i></div>
+  </div>
+  <button id="introSkip" type="button">Skip intro</button>
+</div>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M12 44 A 22 22 0 0 1 52 44" stroke="#faf6ef" stroke-width="5" stroke-linecap="round"/><path d="M12 44 A 22 22 0 0 1 32 22" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="#faf6ef"/><line x1="32" y1="44" x2="46" y2="30" stroke="#faf6ef" stroke-width="4" stroke-linecap="round"/></svg></span><span><b>ScoreKit</b><small>Credit, decoded</small></span></a>
+    <nav class="main" aria-label="Sections">
+      <a href="#score">Your score</a><a href="#bands">Bands</a><a href="#factors">What moves it</a><a href="#simulator">Simulator</a><a href="#plan">12-month plan</a><a href="#checklist">Build it</a><a href="#quiz">Myth quiz</a><a href="#free">Check free</a><a href="#guides">Guides</a>
+    </nav>
+    <span class="score-chip">Score <b id="chipScore">715</b></span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="scorekit-hero.webp" alt="A young man at home reviewing his CIBIL credit report on a laptop in warm morning light" onerror="this.style.display='none'">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-txt">
+      <p class="eyebrow" style="color:#f2c14e">Credit scores · India · CIBIL &amp; friends</p>
+      <h1>One number decides<br>your next loan.</h1>
+      <p>Understand it, simulate what moves it, and walk it up to 750+ — one honest habit at a time. No signup. Nothing leaves your phone.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#simulator">Try the simulator</a>
+        <a class="btn ghost" href="#free">Check my score free</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap report" id="score">
+    <div class="report-card">
+      <div class="dial-wrap">
+        <svg id="dial" width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Credit score gauge">
+          <path d="M 20 140 A 110 110 0 0 1 240 140" fill="none" stroke="#efe6d3" stroke-width="16" stroke-linecap="round"/>
+          <path id="dialArc" d="M 20 140 A 110 110 0 0 1 240 140" fill="none" stroke="#d99a3d" stroke-width="16" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6"/>
+          <line id="dialNeedle" x1="130" y1="140" x2="130" y2="46" stroke="#2b2118" stroke-width="4" stroke-linecap="round" transform="rotate(0 130 140)"/>
+          <circle cx="130" cy="140" r="7" fill="#2b2118"/>
+          <text x="20" y="150" font-size="11" fill="#8a7663" text-anchor="middle">300</text>
+          <text x="130" y="18" font-size="11" fill="#8a7663" text-anchor="middle">600</text>
+          <text x="240" y="150" font-size="11" fill="#8a7663" text-anchor="middle">900</text>
+        </svg>
+        <div class="dial-num" id="dialNum">715</div>
