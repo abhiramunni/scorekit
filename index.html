@@ -582,3 +582,47 @@ var BUREAUS=[
 var GUIDES=[
  {q:'I have no credit history at all. Where do I start?',a:'A secured credit card against a fixed deposit is the usual first step — the bank holds your deposit, you spend small and pay in full. Or take one small consumer loan and repay it on time. After about six months of on-time payments, bureaus usually have enough to give you a score. Never pay anyone who promises to "create" a score overnight.'},
  {q:'Why did my score drop 40 points overnight?',a:'The usual suspects: a missed payment, a big jump in card use, or a new loan enquiry. Check the report first — the reason is listed there. If nothing explains it, it may be an error, and the dispute section above is your next step.'},
+ {q:'Does closing a credit card help or hurt?',a:'Usually it hurts. Your total credit limit falls, so your utilisation jumps overnight, and your history gets shorter. Keep the card open and use it for one small purchase now and then. Close a card only if its annual fee is genuinely not worth it.'},
+ {q:'EMI or credit card — which is better for my score?',a:'Both help, if paid on time. An EMI adds credit mix; a card adds revolving history. What matters is never missing a payment on either. A card paid in full every month is the cheapest way to build history.'},
+ {q:'What is the difference between a score and a report?',a:'The score is one number, 300–900. The report is the full file behind it — every loan, card, payment and enquiry. Lenders read the report, not just the number. Fix the report and the score follows.'},
+ {q:'How fast can a score actually improve?',a:'There is no overnight fix. With every bill on time and card use under 30%, most people see movement in 3–6 months — the plan above shows the rough shape. Anyone selling a one-week score repair is selling a scam.'}
+];
+var MONTHS=['Dec 2026','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027','Jul 2027','Aug 2027','Sep 2027','Oct 2027','Nov 2027','Dec 2027'];
+
+/* ---------- simulator model (learning estimate, not a bureau score) ---------- */
+function simEstimate(missed,util,old,enq,mix,onTime){
+  var s=600,rows=[];
+  var pay=missed===0?120:missed===1?60:missed===2?20:0;
+  s+=pay;rows.push(['Payment history',fmt(pay)]);
+  var u=util<=10?70:util<=30?45:util<=50?10:util<=75?-20:-50;
+  s+=u;rows.push(['Card use '+util+'%',fmt(u)]);
+  var h=old<1?0:old<=2?15:old<=5?35:55;
+  s+=h;rows.push(['Oldest account '+old+' yrs',fmt(h)]);
+  var e=enq===0?15:enq===1?5:enq===2?0:enq===3?-10:-20;
+  s+=e;rows.push(['New applications',fmt(e)]);
+  var mx=mix==='yes'?10:0;s+=mx;rows.push(['Credit mix',fmt(mx)]);
+  if(onTime){s+=15;rows.push(['On-time from now',fmt(15)]);}
+  return {score:Math.max(300,Math.min(900,s)),rows:rows};
+}
+
+/* ---------- renders ---------- */
+function renderDial(){
+  var has=S.samples&&typeof S.score==='number';
+  var sc=has?S.score:300;
+  var frac=(sc-300)/600;
+  $('dialArc').setAttribute('stroke-dashoffset',String((345.6*(1-frac)).toFixed(1)));
+  $('dialNeedle').setAttribute('transform','rotate('+(-90+180*frac).toFixed(1)+' 130 140)');
+  $('dialNum').textContent=has?String(S.score):'–';
+  var b=$('dialBand');
+  if(has){var bd=bandFor(S.score);b.className='pill '+bd.cls;b.textContent=bd.name+' · '+bd.lo+'–'+bd.hi;}
+  else{b.className='pill fair';b.textContent='No score saved yet';}
+  $('chipScore').textContent=has?String(S.score):'–';
+  $('statUtil').textContent=S.util+'%';
+  $('statMissed').textContent=S.samples?'1 missed':'–';
+  $('statOld').textContent=S.samples?'3 yrs':'–';
+  $('statTarget').textContent=String(S.target);
+  var note=$('scoreNote');
+  if(!note){var n=document.querySelector('.report-body .note');if(n){n.id='scoreNote';note=n;}}
+  if(note){
+    if(!has){note.innerHTML='<b>What this means:</b> no score saved yet — enter yours in Settings below, or explore with the sample profile.';}
+    else{var gap=S.target-S.score;var months=monthsToTarget();
