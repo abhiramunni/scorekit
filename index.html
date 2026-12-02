@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScoreKit — Your Credit Score, In Plain Words</title>
+<meta name="description" content="Understand your CIBIL score, simulate what moves it, plan your way to 750+, and check it free. No signup, everything stays on your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf6ef; --paper2:#f3ecdd; --card:#fffdf8; --ink:#2b2118; --ink2:#5d4c3a;
+  --muted:#8a7663; --line:#e7dcc8; --bronze:#b07d3c; --amber:#d99a3d; --gold:#c9a227;
+  --terra:#c05b2e; --good:#7a6a1f; --ok:#4f7a3a; --bad:#a63d22; --soft:#fbf3e2;
+  --shadow:0 10px 30px rgba(43,33,24,.10); --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+a{color:var(--bronze)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.helper{color:var(--muted);font-size:13.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.pill.excellent{background:#eef3d8;color:#5c6b12}
+.pill.good{background:#fdf0d3;color:#8a5a12}
+.pill.fair{background:#fbe3d3;color:#96421a}
+.pill.poor{background:#f8d9d2;color:#8c2f1a}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--bronze);border:1px solid var(--line)}
+.tag.high{background:#f8e3d8;color:#96421a}
+.tag.med{background:#fdf0d3;color:#8a5a12}
+.tag.low{background:#eef3d8;color:#5c6b12}
+
+/* ---- intro ---- */
+#intro{position:fixed;inset:0;z-index:200;background:#1d140d;color:#faf6ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .6s ease,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-in{position:relative;z-index:2;padding:0 24px}
+.intro-logo{width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#d99a3d,#c05b2e);display:flex;align-items:center;justify-content:center;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.intro-logo svg{width:52px;height:52px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.intro-in h1{font-size:clamp(38px,7vw,64px);color:#faf6ef;animation:rise .7s .15s both}
+.intro-in p{color:#d9c8ae;font-size:17px;margin-top:10px;animation:rise .7s .3s both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
