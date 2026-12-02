@@ -197,3 +197,68 @@ section.block>.helper{margin-top:6px;max-width:720px}
 .steps{counter-reset:st;margin-top:8px}
 .steps li{list-style:none;counter-increment:st;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .steps li:last-child{border-bottom:none}
+.steps li:before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#faf6ef;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+
+/* guides */
+.guide{padding:16px 0;border-bottom:1px solid var(--line)}
+.guide:last-child{border-bottom:none}
+.guide summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:after{content:"+";font-size:22px;color:var(--bronze);font-weight:400;flex:none}
+.guide[open ] summary:after{content:"–"}
+.guide p{font-size:14px;color:var(--ink2);margin-top:8px}
+.guide ul{margin:8px 0 0 18px;font-size:14px;color:var(--ink2)}
+.guide li{margin:4px 0}
+
+/* photo band */
+.band{margin-top:44px;border-radius:22px;overflow:hidden;position:relative}
+.band img{width:100%;height:300px;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.band-txt{position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,20,13,.78) 0%,rgba(29,20,13,.25) 60%,transparent);display:flex;align-items:center;padding:0 34px}
+.band-txt h3{color:#fff;font-size:clamp(24px,4vw,34px);max-width:480px}
+.band-txt p{color:#e8dcc6;margin-top:8px;max-width:440px;font-size:14.5px}
+
+/* settings / footer */
+.settings-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer.site{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:13px}
+footer.site p{margin-top:6px;max-width:760px}
+
+/* coach */
+#coach{position:fixed;inset:0;z-index:150;background:rgba(29,20,13,.55);display:none;align-items:flex-end;justify-content:center;padding:20px}
+#coach.show{display:flex}
+.coach-card{background:var(--card);border-radius:20px;max-width:520px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.coach-card h3{font-size:23px}
+.coach-card p{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.coach-dots{display:flex;gap:6px;margin:16px 0}
+.coach-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.coach-dots i.on{background:var(--bronze)}
+.coach-btns{display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#faf6ef;padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:180;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+
+@media (max-width:860px){
+  .report-card{grid-template-columns:1fr;gap:8px}
+  .sim-grid{grid-template-columns:1fr}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .band-row{grid-template-columns:1fr 1fr;gap:6px}
+  .band-rate{text-align:left}
+  nav.main{display:none}
+  .hero img{height:380px}
+}
+@media (max-width:520px){
+  .grid3,.grid4{grid-template-columns:1fr}
+  .hero img{height:330px}
+  .report{margin-top:-56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.band img{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Welcome">
+  <canvas id="dust"></canvas>
+  <div class="intro-in">
