@@ -626,3 +626,52 @@ function renderDial(){
   if(note){
     if(!has){note.innerHTML='<b>What this means:</b> no score saved yet — enter yours in Settings below, or explore with the sample profile.';}
     else{var gap=S.target-S.score;var months=monthsToTarget();
+      note.innerHTML=gap<=0?'<b>What this means:</b> you have hit your '+S.target+' target. The job now is staying there — keep paying on time and keep card use low.':'<b>What this means:</b> at '+S.score+', most lenders will say yes — but usually at a higher rate than at '+S.target+'. The gap is worth roughly '+gap+' points, and the plan below shows how to close it in about '+months+' month'+(months===1?'':'s')+'.';}
+  }
+}
+function renderBands(){
+  $('bandTable').innerHTML=BANDS.map(function(b){
+    var left=((b.lo-300)/600*100).toFixed(1), w=((b.hi-b.lo+1)/600*100).toFixed(1);
+    return '<div class="band-row"><div><span class="pill '+b.cls+'">'+b.name+'</span></div><div class="rng">'+b.lo+'–'+b.hi+'</div><div><div style="font-size:13.5px;color:var(--ink2)">'+esc(b.text)+'</div><div class="band-meter"><i style="margin-left:'+left+'%;width:'+w+'%;background:'+b.color+'"></i></div></div><div class="band-rate"><b>Personal loan*</b>'+esc(b.rate)+'</div></div>';
+  }).join('');
+}
+function renderFactors(){
+  $('factorList').innerHTML=FACTORS.map(function(f){
+    return '<div class="factor"><div class="factor-top"><b>'+esc(f.name)+'</b><span class="w">~'+f.w+'%</span></div><p>'+esc(f.text)+'</p><div class="fbar"><i style="width:'+(f.w*2.6)+'% "></i></div></div>';
+  }).join('');
+}
+function renderSim(){
+  var m=S.sim;
+  $('simMissed').value=m.missed;$('simMissedVal').textContent=String(m.missed);
+  $('simUtil').value=m.util;$('simUtilVal').textContent=m.util+'%';
+  $('simOld').value=m.old;$('simOldVal').textContent=m.old+(m.old===1?' yr':' yrs');
+  $('simEnq').value=m.enq;$('simEnqVal').textContent=String(m.enq);
+  $('simMix').value=m.mix;$('simOnTime').checked=!!m.onTime;
+  var r=simEstimate(m.missed,m.util,m.old,m.enq,m.mix,m.onTime);
+  $('simScore').textContent=String(r.score);
+  var bd=bandFor(r.score);
+  $('simBand').innerHTML='<span class="pill '+bd.cls+'">'+bd.name+' · '+bd.lo+'–'+bd.hi+'</span>';
+  var d=$('simDelta'),v=$('simVerdict');
+  if(S.samples&&typeof S.score==='number'){
+    var diff=r.score-S.score;
+    d.textContent=diff===0?'Same as your saved score':(diff>0?'▲ ':'▼ ')+Math.abs(diff)+' points vs your saved '+S.score;
+    d.style.color=diff>0?'#b9d97a':diff<0?'#f2a58c':'#e8dcc6';
+    v.textContent=diff>0?'Better than where you stand today — this is the direction to aim for.':diff<0?'Worse than where you stand today — these habits are costing you.':'Your sample profile, as it stands today.';
+  }else{
+    d.textContent='Learning estimate — no saved score to compare';
+    d.style.color='#e8dcc6';
+    v.textContent='Save your real score in Settings to compare it against this estimate.';
+  }
+  $('simRows').innerHTML='<div><span>Starting point</span><span>600</span></div>'+r.rows.map(function(row){return '<div><span>'+esc(row[0])+'</span><span>'+esc(row[1])+'</span></div>';}).join('');
+}
+function planProj(m){return Math.min(900,S.score+(m<=6?7*m:42+4*(m-6)));}
+function monthsToTarget(){
+  if(!S.samples||typeof S.score!=='number')return 0;
+  for(var m=1;m<=12;m++){if(planProj(m)>=S.target)return m;}
+  return 12;
+}
+function renderPlan(){
+  var strip=$('planStrip');
+  if(!S.samples||typeof S.score!=='number'){
+    $('planMonths').textContent='—';
+    $('planEnd').textContent='Enter your score to see the plan';
