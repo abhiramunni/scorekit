@@ -723,3 +723,66 @@ function renderBureaus(){
 }
 function renderGuides(){
   $('guideList').innerHTML=GUIDES.map(function(g){
+    return '<details class="guide"><summary>'+esc(g.q)+'</summary><p>'+esc(g.a)+'</p></details>';
+  }).join('');
+}
+function renderSettings(){
+  $('setScore').value=S.samples?S.score:'';
+  $('setTarget').value=S.target;
+  $('setUtil').value=S.util;
+  $('setChecked').value=S.checked||'';
+}
+function renderAll(){renderDial();renderBands();renderFactors();renderSim();renderPlan();renderChecklist();renderQuiz();renderBureaus();renderGuides();renderSettings();}
+
+/* ---------- actions ---------- */
+function removeSamples(){
+  S.samples=false;S.score=null;save();renderAll();
+  toast('Sample profile removed — enter your real score below.');
+  var el=$('settings');if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth'});}catch(e){}}
+}
+function bind(id,fn){var el=$(id);if(el)el.addEventListener('click',fn);}
+bind('btnRemoveSamples',removeSamples);
+bind('btnRemoveSamples2',removeSamples);
+bind('btnEnterScore',function(){var el=$('settings');if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth'});}catch(e){}}var inp=$('setScore');if(inp)inp.focus();toast('Type your score below, then tap Save my details.');});
+bind('btnSave',function(){
+  var sc=parseInt($('setScore').value,10),tg=parseInt($('setTarget').value,10),ut=parseInt($('setUtil').value,10);
+  if(isNaN(sc)||sc<300||sc>900){toast('Score must be between 300 and 900.');return;}
+  if(isNaN(tg)||tg<300||tg>900){toast('Target must be between 300 and 900.');return;}
+  S.score=sc;S.target=tg;S.util=isNaN(ut)?S.util:Math.max(0,Math.min(100,ut));
+  S.checked=$('setChecked').value||S.checked;S.samples=true;save();renderAll();
+  toast('Saved — only on this device.');
+});
+bind('btnCopy',function(){
+  var lines=['My credit score: '+(S.samples?S.score+' ('+bandFor(S.score).name+')':'not saved yet'),'Target: '+S.target,'Card use: '+S.util+'%','Simulator estimate: '+$('simScore').textContent,'Plan: reach '+S.target+' in about '+monthsToTarget()+' months','Checklist: '+$('checkCount').textContent+' / 10 done','Myth quiz best: '+(S.best===null?'–':S.best+' / 8')];
+  var text='ScoreKit — my credit snapshot\n'+lines.join('\n');
+  function done(){toast('Summary copied.');}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+    else{fallback();}
+  }catch(e){fallback();}
+  function fallback(){
+    try{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}
+    done();
+  }
+});
+bind('btnErase',function(){
+  var ok=true;
+  try{if(window.confirm){ok=window.confirm('Erase everything ScoreKit saved on this device?');}}catch(e){}
+  if(!ok)return;
+  try{localStorage.removeItem(LS);}catch(e){}
+  S=clone(DEFAULTS);renderAll();toast('Erased. Starting fresh.');
+});
+bind('quizRetake',function(){S.quiz={};save();renderQuiz();toast('Quiz reset — good luck.');});
+
+/* simulator inputs */
+function simChanged(){
+  S.sim.missed=parseInt($('simMissed').value,10);
+  S.sim.util=parseInt($('simUtil').value,10);
+  S.sim.old=parseInt($('simOld').value,10);
+  S.sim.enq=parseInt($('simEnq').value,10);
+  S.sim.mix=$('simMix').value;
+  S.sim.onTime=$('simOnTime').checked;
+  save();renderSim();
+}
+['simMissed','simUtil','simOld','simEnq'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',simChanged);});
+if($('simMix'))$('simMix').addEventListener('change',simChanged);
