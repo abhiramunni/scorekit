@@ -637,7 +637,7 @@ function renderBands(){
 }
 function renderFactors(){
   $('factorList').innerHTML=FACTORS.map(function(f){
-    return '<div class="factor"><div class="factor-top"><b>'+esc(f.name)+'</b><span class="w">~'+f.w+'%</span></div><p>'+esc(f.text)+'</p><div class="fbar"><i style="width:'+(f.w*2.6)+'% "></i></div></div>';
+    return '<div class="factor"><div class="factor-top"><b>'+esc(f.name)+'</b><span class="w">~'+f.w+'%</span></div><p>'+esc(f.text)+'</p><div class="fbar"><i style="width:'+(f.w*2.6)+'%"></i></div></div>';
   }).join('');
 }
 function renderSim(){
@@ -675,3 +675,51 @@ function renderPlan(){
   if(!S.samples||typeof S.score!=='number'){
     $('planMonths').textContent='—';
     $('planEnd').textContent='Enter your score to see the plan';
+    strip.innerHTML='<p class="helper" style="padding:10px 4px">Your 12-month projection needs a starting score. Enter it in Settings below — or tap "Remove samples" again to bring the sample profile back.</p>';
+    return;
+  }
+  var mt=monthsToTarget();
+  $('planMonths').textContent=mt>=12&&planProj(12)<S.target?'12+ months':mt+' month'+(mt===1?'':'s');
+  $('planEnd').textContent='Dec 2027 · '+planProj(12);
+  var html='';
+  for(var m=0;m<=12;m++){
+    var sc=planProj(m);
+    var h=Math.round(12+((sc-300)/600)*62);
+    var cls=m===0?'plan-m now':(sc>=S.target?'plan-m hit':'plan-m');
+    html+='<div class="'+cls+'"><div class="bar"><i style="height:'+h+'px"></i></div><b>'+sc+'</b><span>'+MONTHS[m]+'</span></div>';
+  }
+  strip.innerHTML=html;
+}
+function renderChecklist(){
+  var done=CHECKS.filter(function(c){return !!S.checks[c.id];}).length;
+  $('checkCount').textContent=String(done);
+  $('checkRing').setAttribute('stroke-dashoffset',String((163.4*(1-done/10)).toFixed(1)));
+  $('checkNote').textContent=done===0?'Start with paying on time — it counts most.':done===10?'All ten done. Your score has no excuse left.':done+' of 10 done — keep going, the first three matter most.';
+  $('checkList').innerHTML=CHECKS.map(function(c){
+    var on=!!S.checks[c.id];
+    return '<label class="check-item'+(on?' done':'')+'"><input type="checkbox" data-check="'+c.id+'"'+(on?' checked':'')+'><span><b>'+esc(c.t)+'</b><p>'+esc(c.d)+'</p></span><span class="tag '+c.imp+'">'+c.imp+'</span></label>';
+  }).join('');
+  var boxes=document.querySelectorAll('#checkList input[type=checkbox]');
+  for(var i=0;i<boxes.length;i++){boxes[i].addEventListener('change',function(){S.checks[this.getAttribute('data-check')]=this.checked;save();renderChecklist();});}
+}
+function renderQuiz(){
+  var answered=0,correct=0;
+  QUIZ.forEach(function(q,i){if(S.quiz['q'+i]!==undefined){answered++;if(S.quiz['q'+i]===q.a)correct++;}});
+  $('quizScore').textContent=answered===0?'–':String(correct);
+  $('quizBest').textContent='Best so far: '+(S.best===null?'–':S.best+' / 8');
+  if(answered===QUIZ.length&&S.best!==correct){if(S.best===null||correct>S.best){S.best=correct;save();$('quizBest').textContent='Best so far: '+S.best+' / 8';}}
+  $('quizList').innerHTML=QUIZ.map(function(q,i){
+    var picked=S.quiz['q'+i];
+    var why=picked!==undefined?'<div class="quiz-why show"><b>'+(picked===q.a?'Right. ':'Not quite. ')+'</b>'+esc(q.why)+'</div>':'<div class="quiz-why"></div>';
+    return '<div class="quiz-q"><p>'+(i+1)+'. '+esc(q.q)+'</p><div class="quiz-btns"><button type="button" data-q="'+i+'" data-a="true" class="'+(picked===true?'picked-true':'')+'">True</button><button type="button" data-q="'+i+'" data-a="false" class="'+(picked===false?'picked-false':'')+'">False</button></div>'+why+'</div>';
+  }).join('');
+  var btns=document.querySelectorAll('#quizList .quiz-btns button');
+  for(var j=0;j<btns.length;j++){btns[j].addEventListener('click',function(){S.quiz['q'+this.getAttribute('data-q')]=this.getAttribute('data-a')==='true';save();renderQuiz();});}
+}
+function renderBureaus(){
+  $('bureauGrid').innerHTML=BUREAUS.map(function(b){
+    return '<div class="card bureau"><b>'+esc(b.name)+'</b><a class="site" href="https://'+b.site+'" target="_blank" rel="noopener">'+esc(b.site)+' ↗</a><p>'+esc(b.note)+'</p><span class="tag">1 free report / year</span></div>';
+  }).join('');
+}
+function renderGuides(){
+  $('guideList').innerHTML=GUIDES.map(function(g){
