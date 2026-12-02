@@ -557,3 +557,28 @@ var CHECKS=[
  {id:'c3',t:'Pay more than the minimum due',imp:'high',d:'Minimum due keeps the balance — and the utilisation — high.'},
  {id:'c4',t:'Set autopay or a reminder for every due date',imp:'med',d:'The cheapest insurance for your score.'},
  {id:'c5',t:'Don\u2019t apply for many cards or loans at once',imp:'med',d:'Each lender check leaves a small mark.'},
+ {id:'c6',t:'Keep your oldest card open',imp:'high',d:'It anchors your history length. Use it once in a while so it isn\u2019t closed for inactivity.'},
+ {id:'c7',t:'Check your free report once a year',imp:'med',d:'One free full report per bureau, per year, by RBI rules.'},
+ {id:'c8',t:'Dispute any error the day you spot it',imp:'high',d:'A wrong entry can cost you a loan. Disputes are free.'},
+ {id:'c9',t:'Don\u2019t close a card just before applying for a loan',imp:'med',d:'Closing cuts your total limit, so your utilisation jumps overnight.'},
+ {id:'c10',t:'Build a mix slowly — a card plus one EMI',imp:'low',d:'Mix counts, but never take a loan just for the score.'}
+];
+var QUIZ=[
+ {q:'Checking your own credit score lowers it.',a:false,why:'False. Your own check is a "soft" inquiry — it never affects your score. Only a lender\u2019s check ("hard" inquiry) leaves a mark.'},
+ {q:'You get one free full credit report every year from each bureau.',a:true,why:'True. RBI rules give you one free full report per calendar year from each of the four bureaus.'},
+ {q:'Paying only the minimum due on your card is enough to protect your score.',a:false,why:'False. Minimum due keeps the balance high, so your utilisation stays high — and interest piles up.'},
+ {q:'Closing your oldest credit card can lower your score.',a:true,why:'True. It shortens your history and cuts your total limit, so utilisation jumps.'},
+ {q:'A score of 750 or above is generally seen as excellent by lenders.',a:true,why:'True. 750+ is the band where lenders usually offer their best rates.'},
+ {q:'Your credit score is the same at every bureau.',a:false,why:'False. Each bureau scores your history a little differently — the number can vary by 20–50 points.'},
+ {q:'One missed EMI can stay on your report for years.',a:true,why:'True. A missed payment can stay visible on your report for years — but its damage fades as on-time payments pile up after it.'},
+ {q:'With no loans or cards, you have no credit score at all.',a:true,why:'True. No history means the bureau has nothing to score — often shown as -1 or "no history". Six months of on-time payments usually creates one.'}
+];
+var BUREAUS=[
+ {name:'TransUnion CIBIL',site:'cibil.com',note:'India\u2019s oldest and most-used bureau. Most lenders check this one first.'},
+ {name:'Experian',site:'experian.in',note:'Global bureau — many banks and apps show your Experian score free.'},
+ {name:'Equifax',site:'equifax.co.in',note:'One of the four RBI-licensed bureaus. Free annual report on request.'},
+ {name:'CRIF High Mark',site:'crifhighmark.com',note:'Strong in personal and two-wheeler loans. Free annual report on request.'}
+];
+var GUIDES=[
+ {q:'I have no credit history at all. Where do I start?',a:'A secured credit card against a fixed deposit is the usual first step — the bank holds your deposit, you spend small and pay in full. Or take one small consumer loan and repay it on time. After about six months of on-time payments, bureaus usually have enough to give you a score. Never pay anyone who promises to "create" a score overnight.'},
+ {q:'Why did my score drop 40 points overnight?',a:'The usual suspects: a missed payment, a big jump in card use, or a new loan enquiry. Check the report first — the reason is listed there. If nothing explains it, it may be an error, and the dispute section above is your next step.'},
