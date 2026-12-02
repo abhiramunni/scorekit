@@ -1,0 +1,9 @@
+ScoreKit — Your Credit Score, In Plain Words
+Repo: abhiramunni/scorekit
+Live: https://abhiramunni.github.io/scorekit/
+Files:
+- index.html (publish version, references scorekit-hero.webp + scorekit-flatlay.webp)
+- README.md
+- scorekit-hero.webp, scorekit-flatlay.webp (AI-generated warm-editorial photos)
+- favicon.svg, .nojekyll, LICENSE (MIT)
+- qa-test.js (51/51 jsdom assertions, node --check OK)
