@@ -65,3 +65,4 @@ everything" wipes it all.
 Plain HTML, CSS and JavaScript in one file. Fraunces + Inter. Two AI-generated
 warm-editorial photos with a slow Ken Burns drift. Cinematic gold-dust intro
 (tap to skip; quick on return visits) and a 3-step first-visit tour.
+Live: verified rendering 2 Dec 2026 — dial 715 Good, simulator and 12-month plan render.
