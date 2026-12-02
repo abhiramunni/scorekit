@@ -308,3 +308,54 @@ footer.site p{margin-top:6px;max-width:760px}
           <text x="240" y="150" font-size="11" fill="#8a7663" text-anchor="middle">900</text>
         </svg>
         <div class="dial-num" id="dialNum">715</div>
+        <div class="dial-of">out of 900 · CIBIL-style score</div>
+        <div class="dial-band"><span class="pill good" id="dialBand">Good · 650–749</span></div>
+      </div>
+      <div class="report-body">
+        <p class="eyebrow">Your score card · sample data</p>
+        <h2>715 is Good. 750+ is where<br>the best rates live.</h2>
+        <p class="helper">This is a sample profile so you can explore the app. Swap in your real score below — it never leaves this device.</p>
+        <div class="score-line">
+          <div class="chip"><b id="statUtil">42%</b><span>card use — over the 30% line</span></div>
+          <div class="chip"><b id="statMissed">1 missed</b><span>payment in 12 months</span></div>
+          <div class="chip"><b id="statOld">3 yrs</b><span>oldest account</span></div>
+          <div class="chip"><b id="statTarget">750</b><span>your target score</span></div>
+        </div>
+        <div class="report-actions">
+          <button class="btn ink" type="button" id="btnEnterScore">Enter my score</button>
+          <a class="btn line" href="#simulator">See what moves it</a>
+          <button class="btn line" type="button" id="btnRemoveSamples">Remove samples</button>
+        </div>
+        <div class="note"><b>What this means:</b> at 715, most lenders will say yes — but usually at a higher rate than at 750. The gap is worth roughly 35 points, and the plan below shows how to close it in about 5 months.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block" id="bands">
+      <p class="eyebrow">The bands</p>
+      <h2>What lenders see when they see your number</h2>
+      <p class="helper">Bands are the ones lenders commonly use for CIBIL-style scores. Exact cut-offs vary by lender and product — but the order never changes: closer to 900, easier the yes.</p>
+      <div class="card" style="margin-top:18px" id="bandTable"></div>
+      <p class="helper" style="margin-top:10px">Loan rates shown are indicative only, for a salaried personal loan in late 2026 — your actual rate depends on income, employer, existing loans and the lender.</p>
+    </section>
+
+    <section class="block" id="factors">
+      <p class="eyebrow">What moves it</p>
+      <h2>Five things decide your score</h2>
+      <p class="helper">Bureaus don't publish exact weights, so these are the widely used rough shares. Two of them — paying on time and keeping card use low — decide about two-thirds of the number.</p>
+      <div class="card" style="margin-top:18px" id="factorList"></div>
+    </section>
+
+    <section class="block" id="simulator">
+      <div class="sim">
+        <p class="eyebrow" style="color:#f2c14e">Score simulator · estimates only</p>
+        <h2>What if I change one habit?</h2>
+        <p class="helper">Move the sliders and watch the estimate. This is a learning model, not a bureau score — it shows direction and size, not your real number.</p>
+        <div class="sim-grid">
+          <div>
+            <label for="simMissed">Missed payments, last 12 months <b id="simMissedVal">1</b></label>
+            <input type="range" id="simMissed" min="0" max="3" step="1" value="1">
+            <label for="simUtil">Credit-card use (of your total limit) <b id="simUtilVal">42%</b></label>
+            <input type="range" id="simUtil" min="0" max="100" step="5" value="42">
+            <label for="simOld">Oldest credit account <b id="simOldVal">3 yrs</b></label>
