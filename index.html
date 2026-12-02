@@ -89,3 +89,58 @@ nav.main a:hover{background:var(--paper2);color:var(--ink)}
 .report-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;display:grid;grid-template-columns:300px 1fr;gap:28px}
 .dial-wrap{text-align:center}
 .dial-num{font-family:Fraunces,serif;font-size:52px;font-weight:700;line-height:1;margin-top:-52px}
+.dial-of{font-size:12px;color:var(--muted);font-weight:600}
+.dial-band{margin-top:10px}
+.report-body h2{font-size:26px}
+.report-body .helper{margin-top:6px}
+.score-line{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.score-line .chip{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.score-line .chip b{display:block;font-size:16px}
+.score-line .chip span{color:var(--muted);font-size:11.5px}
+.report-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.note{background:var(--soft);border:1px dashed var(--bronze);border-radius:12px;padding:11px 14px;font-size:13px;margin-top:16px;color:var(--ink2)}
+
+/* ---- sections ---- */
+section.block{padding:44px 0 6px}
+section.block h2{font-size:30px}
+section.block>.helper{margin-top:6px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{text-align:center;padding:20px 12px}
+.stat b{font-family:Fraunces,serif;font-size:34px;display:block}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* bands */
+.band-row{display:grid;grid-template-columns:150px 110px 1fr 150px;gap:14px;align-items:center;padding:16px 6px;border-bottom:1px solid var(--line)}
+.band-row:last-child{border-bottom:none}
+.band-row .rng{font-family:Fraunces,serif;font-size:19px;font-weight:700}
+.band-meter{height:10px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-top:6px}
+.band-meter i{display:block;height:100%;border-radius:99px}
+.band-rate{font-size:13px;color:var(--ink2);text-align:right}
+.band-rate b{display:block;font-size:14px;color:var(--ink)}
+
+/* factors */
+.factor{padding:16px 0;border-bottom:1px solid var(--line)}
+.factor:last-child{border-bottom:none}
+.factor-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.factor-top b{font-size:15.5px}
+.factor-top .w{font-family:Fraunces,serif;font-size:19px;color:var(--bronze)}
+.factor p{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.fbar{height:10px;border-radius:99px;background:var(--paper2);margin-top:9px;overflow:hidden}
+.fbar i{display:block;height:100%;background:linear-gradient(90deg,#d99a3d,#c05b2e);border-radius:99px}
+
+/* simulator */
+.sim{background:linear-gradient(160deg,#2b2118,#4a2f16);color:#faf6ef;border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.sim h2{color:#fff}
+.sim .helper{color:#d9c8ae}
+.sim-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:20px}
+.sim label{display:block;font-size:13px;font-weight:600;color:#efe3c8;margin:16px 0 6px}
+.sim label b{float:right;color:#f2c14e;font-family:Fraunces,serif;font-size:16px}
+.sim input[type=range]{width:100%;accent-color:#d99a3d;height:26px}
+.sim select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #6b543a;background:#3a2a18;color:#faf6ef;font-size:14px}
+.sim-out{background:rgba(250,246,239,.07);border:1px solid rgba(250,246,239,.16);border-radius:16px;padding:22px;text-align:center}
+.sim-out .big{font-family:Fraunces,serif;font-size:64px;font-weight:700;line-height:1;color:#f2c14e}
+.sim-out .delta{font-size:14px;font-weight:700;margin-top:6px}
